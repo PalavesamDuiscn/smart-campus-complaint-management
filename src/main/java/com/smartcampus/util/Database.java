@@ -1,0 +1,3 @@
+package com.smartcampus.util;
+import java.io.InputStream; import java.sql.*; import java.util.Properties;
+public final class Database { private static final Properties P=new Properties(); static { try(InputStream in=Database.class.getResourceAsStream("/db.properties")){if(in==null)throw new IllegalStateException("db.properties missing");P.load(in);Class.forName("com.mysql.cj.jdbc.Driver");}catch(Exception e){throw new ExceptionInInitializerError(e);}} private Database(){} public static Connection getConnection() throws SQLException{return DriverManager.getConnection(System.getProperty("db.url",P.getProperty("db.url")),System.getProperty("db.user",P.getProperty("db.user")),System.getProperty("db.password",P.getProperty("db.password")));}}

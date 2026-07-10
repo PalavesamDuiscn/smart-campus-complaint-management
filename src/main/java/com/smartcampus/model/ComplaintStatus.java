@@ -1,0 +1,2 @@
+package com.smartcampus.model;
+public enum ComplaintStatus { SUBMITTED("Submitted"), UNDER_REVIEW("Under Review"), IN_PROGRESS("In Progress"), RESOLVED("Resolved"), CLOSED("Closed"); private final String label; ComplaintStatus(String label){this.label=label;} public String label(){return label;} public static ComplaintStatus fromLabel(String value){for(ComplaintStatus s:values())if(s.label.equals(value))return s;throw new IllegalArgumentException("Unknown complaint status: "+value);}@Override public String toString(){return label;} }

@@ -1,0 +1,3 @@
+package com.smartcampus.service;
+import com.smartcampus.dao.ComplaintDao; import com.smartcampus.model.*; import java.util.*;
+public class ComplaintService {private final ComplaintDao dao=new ComplaintDao(); public void submit(long user,ComplaintCategory c,String d,String l)throws Exception{if(c==null||d.isBlank()||l.isBlank())throw new IllegalArgumentException("Category, description, and location are required.");dao.create(user,c,d.trim(),l.trim());}public List<Complaint> mine(long id)throws Exception{return dao.forUser(id);}public List<Complaint> all(String c,String s)throws Exception{return dao.all(c,s);}public void update(long id,ComplaintStatus s,String a)throws Exception{dao.update(id,s,a);}}
